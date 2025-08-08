@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Резюме Мери Варданян / Meri Vardanyan Resume</title>
+<style>
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #0a1a13, #2f4f44, #184437, #206648);
+    background-size: 400% 400%;
+    animation: gradientBG 30s ease infinite;
+    color: #ddd;
+    line-height: 1.6;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+  }
+  a {
+    color: #a3d9b1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  a:hover {
+    color: #f6b93b;
+    text-decoration: underline;
+  }
+  .container {
+    max-width: 960px;
+    margin: auto;
+    padding: 2rem 1.5rem 4rem;
+    background: rgba(15, 30, 22, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 0 30px #4bb77dcc;
+  }
+  header {
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #4bb77d;
+    position: relative;
+  }
+  header img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4bb77d;
+    box-shadow: 0 0 14px #4bb77dcc;
+  }
+  header h1 {
+    margin: 0.8rem 0 0.4rem;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #4bb77d;
+    letter-spacing: 1.2px;
+  }
+  header p {
+    font-size: 1.3rem;
+    color: #f6b93b;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+  }
+  .download-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 40px;
+    background: #4bb77d;
+    color: #101a0f;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border: none;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    user-select: none;
+  }
+  .download-btn:hover {
+    background: #f6b93b;
+    color: #101a0f;
+  }
+  .lang-switcher {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: rgba(75, 183, 125, 0.85);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 0 12px #4bb77dcc;
+    color: #101a0f;
+    transition: background 0.3s ease;
+    z-index: 1000;
+    font-size: 1rem;
+  }
+  .lang-switcher:hover {
+    background: #f6b93b;
+  }
+  nav {
+    margin: 1.5rem 0 3rem;
+    text-align: center;
+  }
+  nav a {
+    margin: 0 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+  }
+  nav a:hover {
+    border-bottom-color: #f6b93b;
+  }
+  section {
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  h2.section-title {
+    border-bottom: 3px solid #f6b93b;
+    padding-bottom: 0.5rem;
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin-bottom: 1.5rem;
+  }
+  section.about,
+  section.education,
+  section.experience,
+  section.skills-info,
+  section.contacts {
+    background: #142e20;
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 0 18px #4bb77dcc;
+    color: #ccc;
+  }
+  .edu,
+  .job {
+    margin-bottom: 1.5rem;
+    color: #ddd;
+  }
+  .edu h3,
+  .job h3 {
+    margin: 0 0 0.3rem 0;
+    color: #4bb77d;
+    font-size: 1.3rem;
+  }
+  .edu time,
+  .job time {
+    font-size: 1rem;
+    color: #f6b93b;
+    font-weight: 600;
+  }
+  .edu p,
+  .job p {
+    margin-top: 0.6rem;
+    color: #bbb;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  section.skills-info ul {
+    list-style-type: disc;
+    padding-left: 1.6rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  section.skills-info ul li {
+    margin-bottom: 0.6rem;
+  }
+  section.skills {
+    margin-top: 4rem;
+    perspective: 1300px;
+    height: 320px;
+    position: relative;
+    color: #eee;
+  }
+  .roulette {
+    width: 100%;
+    height: 320px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spin 30s linear infinite;
+  }
+  .skill-card {
+    position: absolute;
+    width: 180px;
+    height: 230px;
+    background: #20422d;
+    border: 3px solid #4bb77d;
+    border-radius: 18px;
+    color: #eee;
+    padding: 1.3rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 0 20px #4bb77dbb;
+    cursor: default;
+    user-select: none;
+    backface-visibility: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .skill-card:hover {
+    box-shadow: 0 0 40px #f6b93bff;
+    transform: scale(1.15);
+    z-index: 10;
+  }
+  .skill-card img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 4px #4bb77d);
+  }
+  .skill-card h3 {
+    margin: 0.4rem 0 0;
+    font-size: 1.3rem;
+    color: #4bb77d;
+  }
+  .skill-card p {
+    font-size: 1rem;
+    color: #c1d7bf;
+    margin-top: 0.3rem;
+  }
+  section.contacts {
+    margin-top: 4rem;
+    text-align: center;
+    border-top: 3px solid #f6b93b;
+    padding-top: 2rem;
+    color: #ddd;
+  }
+  section.contacts a {
+    display: inline-block;
+    margin: 0 0.8rem;
+    font-size: 2rem;
+    color: #4bb77d;
+    transition: color 0.3s ease;
+  }
+  section.contacts a:hover {
+    color: #f6b93b;
+  }
+  section.contacts p {
+    margin: 0.6rem 0;
+    font-size: 1.2rem;
+  }
+  @keyframes spin {
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(-360deg);
+    }
+  }
+  @media (max-width: 840px) {
+    .skill-card {
+      width: 140px;
+      height: 190px;
+      padding: 1rem 0.8rem;
+    }
+    .skill-card h3 {
+      font-size: 1.1rem;
+    }
+    section.skills {
+      height: 240px;
+    }
+    .roulette {
+      height: 240px;
+    }
+    header img {
+      width: 100px;
+      height: 100px;
+    }
+  }
+  @media (max-width: 480px) {
+    .container {
+      padding: 1rem;
+    }
+    header h1 {
+      font-size: 2rem;
+    }
+    .skill-card {
+      width: 130px;
+      height: 180px;
+    }
+    section.skills {
+      height: 210px;
+    }
+    .roulette {
+      height: 210px;
+    }
+    nav a {
+      font-size: 1rem;
+      margin: 0 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-switcher" id="langSwitcher" title="Switch language">RU</div>
+
+<div class="container">
+
+  <header>
+    <img src="https://i.imgur.com/1Q9Z1Zx.png" alt="Meri Vardanyan" />
+    <h1 id="nameTitle">Meri Vardanyan</h1>
+    <button class="download-btn" id="downloadBtn">Скачать резюме (PDF)</button>
+    <p id="jobTitle">Customer Support Specialist & Content Creator</p>
+  </header>
+
+  <nav>
+    <a href="#about" data-lang-key="about">Обо мне</a>
+    <a href="#education" data-lang-key="education">Образование</a>
+    <a href="#experience" data-lang-key="experience">Опыт работы</a>
+    <a href="#skills-info" data-lang-key="skillsInfo">Навыки</a>
+    <a href="#skills" data-lang-key="skills">Навыки (рулетка)</a>
+    <a href="#contacts" data-lang-key="contacts">Контакты</a>
+  </nav>
+
+  <section class="about visible" id="about">
+    <h2 class="section-title" data-lang-key="about">Обо мне</h2>
+    <p id="aboutText">
+      Я — опытный специалист по поддержке клиентов с более чем 2 годами работы в международном визовом центре.
+      Моя сильная сторона — внимательность к деталям, умение эффективно коммуницировать и работать с клиентами разных культур.
+      Постоянно развиваюсь и учусь новому, стремлюсь к совершенству в работе и саморазвитию.
+    </p>
+  </section>
+
+  <section class="education visible" id="education">
+    <h2 class="section-title" data-lang-key="education">Образование</h2>
+    <div id="educationContent">
+      <div class="edu">
+        <h3>Ереванский государственный университет</h3>
+        <time>Специальность: Лингвистика</time>
+        <p>Изучала языки и межкультурную коммуникацию, что помогает в работе с международными клиентами.</p>
+      </div>
+      <div class="edu">
+        <h3>National University of Architecture and Construction of Armenia</h3>
+        <time>Степень: Бакалавр</time>
+        <p>Основные направления: архитектура и дизайн, что развило моё внимание к деталям и креативность.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience visible" id="experience">
+    <h2 class="section-title" data-lang-key="experience">Опыт работы</h2>
+    <div id="experienceContent">
+      <div class="job">
+        <h3>Специалист по поддержке клиентов — My Visa Company</h3>
+        <time>2023 — 2025</time>
+        <p>
+          Вёл обработку запросов клиентов по вопросам визовой поддержки, консультировал по сбору документов,
+          координировал коммуникацию с посольствами и обеспечивал своевременное решение возникающих проблем.
+          Работал с клиентами из Европы и СНГ, используя английский и русский языки.
+        </p>
+      </div>
+      <div class="job">
+        <h3>Помощник в визовом центре</h3>
+        <time>2021 — 2023</time>
+        <p>Помогал клиентам собрать документы, обеспечивал правильность оформления заявлений и вёл коммуникацию с клиентами.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-info visible" id="skills-info">
+    <h2 class="section-title" data-lang-key="skillsInfo">Навыки и умения</h2>
+    <ul id="skillsList">
+      <li>English — Upper-Intermediate (B2). Свободное письменное и устное общение.</li>
+      <li>Russian — Intermediate (A2–B1). Грамотное ведение переписки и общение.</li>
+      <li>Customer Service — опыт работы в визовом центре, внимательность к деталям и поддержка клиентов.</li>
+      <li>Microsoft Office — уверенное владение Word, Excel и PowerPoint.</li>
+      <li>Translation — перевод документов и переписки на армянский, русский и английский языки.</li>
+      <li>Communication — эффективное общение и поддержка клиентов в стрессовых ситуациях.</li>
+      <li>Document Verification — проверка полноты и корректности документов перед отправкой.</li>
+      <li>Visa Application Assistance — подготовка и сопровождение заявлений для посольств.</li>
+    </ul>
+  </section>
+
+  <section class="skills visible" id="skills" aria-label="Анимированные навыки">
+    <div class="roulette" id="roulette"></div>
+  </section>
+
+  <section class="contacts visible" id="contacts">
+    <h2 class="section-title" data-lang-key="contacts">Контакты</h2>
+    <p><span id="emailLabel">Email</span>: <a href="mailto:apapyan@gmail.com" id="email">apapyan@gmail.com</a></p>
+    <p><span id="phoneLabel">Телефон</span>: <a href="tel:+3766666999" id="phone">+3766666999</a></p>
+    <p>
+      <a href="https://www.linkedin.com/in/meri-vardanyan" target="_blank" aria-label="LinkedIn">&#xf08c;</a>
+      <a href="https://github.com/meri-vardanyan" target="_blank" aria-label="GitHub">&#xf09b;</a>
+    </p>
+  </section>
+
+</div>
+
+<script>
+  // Языковые данные (RU, EN, AM)
+  const data = {
+    ru: {
+      name: "Meri Vardanyan",
+      jobTitle: "Специалист по поддержке клиентов и контент-криэйтор",
+      downloadText: "Скачать резюме (PDF)",
+      about: "Обо мне",
+      aboutText: "Я — опытный специалист по поддержке клиентов с более чем 2 годами работы в международном визовом центре. Моя сильная сторона — внимательность к деталям, умение эффективно коммуницировать и работать с клиентами разных культур. Постоянно развиваюсь и учусь новому, стремлюсь к совершенству в работе и саморазвитию.",
+      education: "Образование",
+      educationItems: [
+        {title: "Ереванский государственный университет", time: "Специальность: Лингвистика", desc: "Изучала языки и межкультурную коммуникацию, что помогает в работе с международными клиентами."},
+        {title: "National University of Architecture and Construction of Armenia", time: "Степень: Бакалавр", desc: "Основные направления: архитектура и дизайн, что развило моё внимание к деталям и креативность."}
+      ],
+      experience: "Опыт работы",
+      experienceItems: [
+        {title: "Специалист по поддержке клиентов — My Visa Company", time: "2023 — 2025", desc: "Вёл обработку запросов клиентов по вопросам визовой поддержки, консультировал по сбору документов, координировал коммуникацию с посольствами и обеспечивал своевременное решение возникающих проблем. Работал с клиентами из Европы и СНГ, используя английский и русский языки."},
+        {title: "Помощник в визовом центре", time: "2021 — 2023", desc: "Помогал клиентам собрать документы, обеспечивал правильность оформления заявлений и вёл коммуникацию с клиентами."}
+      ],
+      skillsInfo: "Навыки и умения",
+      skillsList: [
+        "English — Upper-Intermediate (B2). Свободное письменное и устное общение.",
+        "Russian — Intermediate (A2–B1). Грамотное ведение переписки и общение.",
+        "Customer Service — опыт работы в визовом центре, внимательность к деталям и поддержка клиентов.",
+        "Microsoft Office — уверенное владение Word, Excel и PowerPoint.",
+        "Translation — перевод документов и переписки на армянский, русский и английский языки.",
+        "Communication — эффективное общение и поддержка клиентов в стрессовых ситуациях.",
+        "Document Verification — проверка полноты и корректности документов перед отправкой.",
+        "Visa Application Assistance — подготовка и сопровождение заявлений для посольств."
+      ],
+      skillsTitle: "Навыки (рулетка)",
+      contacts: "Контакты",
+      emailLabel: "Email",
+      phoneLabel: "Телефон",
+      linkedinLabel: "LinkedIn",
+      githubLabel: "GitHub",
+      pdfName: "Meri_Vardanyan_RU.pdf"
+    },
+    en: {
+      name: "Meri Vardanyan",
+      jobTitle: "Customer Support Specialist & Content Creator",
+      downloadText: "Download Resume (PDF)",
+      about: "About Me",
+      aboutText: "I am an experienced customer support specialist with over 2 years of work in an international visa center. My strengths are attention to detail, effective communication skills, and working with clients from diverse cultures. I am constantly developing and learning new skills, aiming for excellence in work and self-improvement.",
+      education: "Education",
+      educationItems: [
+        {title: "Yerevan State University", time: "Specialization: Linguistics", desc: "Studied languages and intercultural communication, which helps in working with international clients."},
+        {title: "National University of Architecture and Construction of Armenia", time: "Degree: Bachelor", desc: "Main directions: architecture and design, which developed my attention to detail and creativity."}
+      ],
+      experience: "Work Experience",
+      experienceItems: [
+        {title: "Customer Support Specialist — My Visa Company", time: "2023 — 2025", desc: "Handled customer requests regarding visa support, consulted on document collection, coordinated communication with embassies, and ensured timely problem resolution. Worked with clients from Europe and CIS using English and Russian."},
+        {title: "Visa Center Assistant", time: "2021 — 2023", desc: "Assisted clients in document collection, ensured correct application completion, and communicated with clients."}
+      ],
+      skillsInfo: "Skills and Abilities",
+      skillsList: [
+        "English — Upper-Intermediate (B2). Fluent written and spoken communication.",
+        "Russian — Intermediate (A2–B1). Competent correspondence and communication.",
+        "Customer Service — experience in a visa center, attention to detail and client support.",
+        "Microsoft Office — confident user of Word, Excel and PowerPoint.",
+        "Translation — translating documents and correspondence between Armenian, Russian, and English.",
+        "Communication — effective communication and client support in stressful situations.",
+        "Document Verification — checking completeness and correctness of documents before submission.",
+        "Visa Application Assistance — preparation and support of embassy applications."
+      ],
+      skillsTitle: "Skills (roulette)",
+      contacts: "Contacts",
+      emailLabel: "Email",
+      phoneLabel: "Phone",
+      linkedinLabel: "LinkedIn",
+      githubLabel: "GitHub",
+      pdfName: "Meri_Vardanyan_EN.pdf"
+    },
+    am: {
+      name: "Մերի Վարդանյան",
+      jobTitle: "Հաճախորդների աջակցության մասնագետ և կոնտենտ ստեղծող",
+      downloadText: "Ներբեռնել ռեզյումեն (PDF)",
+      about: "Իմ մասին",
+      aboutText: "Ես փորձառու հաճախորդների աջակցության մասնագետ եմ՝ միջազգային վիզայի կենտրոնում ավելի քան 2 տարվա աշխատանքային փորձով։ Իմ ուժեղ կողմերն են մանրակրկիտ ուշադրությունը, արդյունավետ հաղորդակցման հմտությունները և տարբեր մշակույթներից հաճախորդների հետ աշխատանքը։ Ես մշտապես զարգանում և սովորում եմ նոր բաներ, նպատակ ունենում աշխատանքի և ինքնակրթության գերազանցության։",
+      education: "Կրթություն",
+      educationItems: [
+        {title: "Երևանի պետական համալսարան", time: "Մասնագիտություն՝ Լեզվաբանություն", desc: "Ուսումնասիրել եմ լեզուներ և միջմշակութային հաղորդակցություն, ինչը օգնում է միջազգային հաճախորդների հետ աշխատանքում։"},
+        {title: "Հայաստանի ճարտարապետության և շինարարության ազգային համալսարան", time: "Բակալավր", desc: "Հիմնական ուղղություններ՝ ճարտարապետություն և դիզայն, ինչը զարգացրել է իմ ուշադրությունը մանրուքներին և ստեղծագործականությունը։"}
+      ],
+      experience: "Աշխատանքային փորձ",
+      experienceItems: [
+        {title: "Հաճախորդների աջակցության մասնագետ — My Visa Company", time: "2023 — 2025", desc: "Կայացրել եմ հաճախորդների հարցումները վիզայի աջակցության վերաբերյալ, խորհրդակցել փաստաթղթերի հավաքման հարցում, համակարգել կապը դեսպանությունների հետ և ապահովել խնդիրների արագ լուծում։ Շատ աշխատել եմ Եվրոպայի և ԱՊՀ երկրների հաճախորդների հետ՝ օգտագործելով անգլերեն և ռուսերեն։"},
+        {title: "Վիզայի կենտրոնի օգնական", time: "2021 — 2023", desc: "Օգնել եմ հաճախորդներին հավաքել փաստաթղթեր, ապահովել հայտերի ճիշտ լրացումը և հաղորդակցվել հաճախորդների հետ։"}
+      ],
+      skillsInfo: "Հմտություններ և կարողություններ",
+      skillsList: [
+        "Անգլերեն — Upper-Intermediate (B2)։ Ազատ գրված և բանավոր հաղորդակցություն։",
+        "Ռուսերեն — Միջին մակարդակ (A2–B1)։ Գրագետ նամակագրություն և հաղորդակցություն։",
+        "Հաճախորդների սպասարկում — աշխատանք վիզայի կենտրոնում, ուշադրություն մանրուքներին և հաճախորդների աջակցում։",
+        "Microsoft Office — վստահելի Word, Excel և PowerPoint ծրագրերի օգտագործող։",
+        "Թարգմանություն — փաստաթղթեր և նամակագրություն հայերեն, ռուսերեն և անգլերեն լեզուներով։",
+        "Հաղորդակցություն — արդյունավետ հաղորդակցություն և հաճախորդների աջակցում լարված իրավիճակներում։",
+        "Փաստաթղթերի ստուգում — փաստաթղթերի ամբողջականության և ճշգրտության ստուգում մինչ ներկայացումը։",
+        "Վիզայի հայտերի աջակցում — դեսպանություններում հայտերի պատրաստում և ուղեկցում։"
+      ],
+      skillsTitle: "Հմտություններ (ռուլետկա)",
+      contacts: "Կապ",
+      emailLabel: "Էլ․ հասցե",
+      phoneLabel: "Հեռախոս",
+      linkedinLabel: "LinkedIn",
+      githubLabel: "GitHub",
+      pdfName: "Meri_Vardanyan_AM.pdf"
+    }
+  };
+
+  // Навыки для карточек (одинаковые для всех языков)
+  const skillCards = [
+    {img: "https://cdn-icons-png.flaticon.com/512/732/732212.png", title: "English", desc: "Upper-Intermediate (B2)"},
+    {img: "https://cdn-icons-png.flaticon.com/512/197/197484.png", title: "Russian", desc: "Intermediate (A2–B1)"},
+    {img: "https://cdn-icons-png.flaticon.com/512/197/197593.png", title: "Armenian", desc: "Native Speaker"},
+    {img: "https://cdn-icons-png.flaticon.com/512/919/919830.png", title: "Customer Support", desc: "2+ years experience"},
+    {img: "https://cdn-icons-png.flaticon.com/512/906/906324.png", title: "Communication", desc: "Effective & clear"},
+    {img: "https://cdn-icons-png.flaticon.com/512/888/888859.png", title: "Document Verification", desc: "Attention to detail"},
+    {img: "https://cdn-icons-png.flaticon.com/512/1360/1360930.png", title: "Microsoft Office", desc: "Word, Excel, PowerPoint"},
+    {img: "https://cdn-icons-png.flaticon.com/512/2111/2111425.png", title: "Translation", desc: "ARM-RU-EN"},
+  ];
+
+  // Элементы на странице
+  const nameTitle = document.getElementById("nameTitle");
+  const jobTitle = document.getElementById("jobTitle");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const aboutText = document.getElementById("aboutText");
+  const educationContent = document.getElementById("educationContent");
+  const experienceContent = document.getElementById("experienceContent");
+  const skillsList = document.getElementById("skillsList");
+  const contactsTitle = document.querySelector("#contacts > h2");
+  const emailLabel = document.getElementById("emailLabel");
+  const phoneLabel = document.getElementById("phoneLabel");
+  const langSwitcher = document.getElementById("langSwitcher");
+
+  // Навигация
+  const navLinks = document.querySelectorAll("nav a");
+
+  // Текущий язык
+  let currentLang = "ru";
+
+  // Обновить содержимое страницы по языку
+  function updateContent(lang) {
+    const d = data[lang];
+    currentLang = lang;
+    langSwitcher.textContent = lang.toUpperCase();
+
+    nameTitle.textContent = d.name;
+    jobTitle.textContent = d.jobTitle;
+    downloadBtn.textContent = d.downloadText;
+    aboutText.textContent = d.aboutText;
+    contactsTitle.textContent = d.contacts;
+    emailLabel.textContent = d.emailLabel;
+    phoneLabel.textContent = d.phoneLabel;
+
+    // Обновить секции Образование
+    educationContent.innerHTML = "";
+    d.educationItems.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "edu";
+      div.innerHTML = `<h3>${item.title}</h3><time>${item.time}</time><p>${item.desc}</p>`;
+      educationContent.appendChild(div);
+    });
+    document.querySelector("section.education > h2").textContent = d.education;
+
+    // Обновить опыт работы
+    experienceContent.innerHTML = "";
+    d.experienceItems.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "job";
+      div.innerHTML = `<h3>${item.title}</h3><time>${item.time}</time><p>${item.desc}</p>`;
+      experienceContent.appendChild(div);
+    });
+    document.querySelector("section.experience > h2").textContent = d.experience;
+
+    // Обновить навыки текстовые
+    skillsList.innerHTML = "";
+    d.skillsList.forEach(skill => {
+      const li = document.createElement("li");
+      li.textContent = skill;
+      skillsList.appendChild(li);
+    });
+    document.querySelector("section.skills-info > h2").textContent = d.skillsInfo;
+
+    // Навыки (рулетка) заголовок
+    document.querySelector("section.skills > div").previousElementSibling?.remove();
+    const skillsTitleH2 = document.createElement("h2");
+    skillsTitleH2.className = "section-title";
+    skillsTitleH2.textContent = d.skillsTitle;
+    document.querySelector("section.skills").insertBefore(skillsTitleH2, document.getElementById("skills"));
+
+    // Контакты
+    // (email и телефон меняются, ссылки не меняются)
+  }
+
+  // Инициализация — добавить карточки навыков
+  const roulette = document.getElementById("roulette");
+  function createSkillCards() {
+    roulette.innerHTML = "";
+    const count = skillCards.length;
+    skillCards.forEach((skill, i) => {
+      const card = document.createElement("div");
+      card.className = "skill-card";
+      const angle = (360 / count) * i;
+      const radius = 140;
+      // Позиционируем по окружности в 3D
+      card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      card.innerHTML = `
+        <img src="${skill.img}" alt="${skill.title}" />
+        <h3>${skill.title}</h3>
+        <p>${skill.desc}</p>
+      `;
+      roulette.appendChild(card);
+    });
+  }
+
+  // Переключатель языков
+  langSwitcher.addEventListener("click", () => {
+    if (currentLang === "ru") updateContent("en");
+    else if (currentLang === "en") updateContent("am");
+    else updateContent("ru");
+  });
+
+  // Кнопка Скачать PDF (простая заглушка)
+  downloadBtn.addEventListener("click", () => {
+    const pdfName = data[currentLang].pdfName;
+    alert(`Это заглушка для скачивания PDF: ${pdfName}`);
+  });
+
+  // Анимация появления секций
+  function revealSections() {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        section.classList.add("visible");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealSections);
+  window.addEventListener("load", () => {
+    revealSections();
+    createSkillCards();
+    updateContent(currentLang);
+  });
+
+</script>
+
+</body>
+</html>
